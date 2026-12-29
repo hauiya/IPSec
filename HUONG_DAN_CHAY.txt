@@ -1,0 +1,35 @@
+DEMO IPSec (IKEv2 + ESP) - Java Swing, client/server qua socket
+================================================================
+
+1. MO PROJECT
+   - Giai nen vao mot thu muc KHONG co dau tieng Viet trong duong dan
+     (vi du D:\BMTT\IPSecDemo).
+   - NetBeans: File > Open Project > chon thu muc IPSecDemo.
+   - Can JDK 21 (pom.xml dang de maven.compiler.release = 21).
+
+2. CHAY
+   - Mo FormServer.java > chuot phai > Run File (Shift+F6).
+     Bam "Mo server va cho".
+   - Mo FormClient.java > Run File (Shift+F6).
+   - Tren Client bam lan luot:
+       1. Ket noi + IKEv2   -> bat tay IKE_SA_INIT + IKE_AUTH, tao CHILD_SA
+       2. Gui goi ESP       -> gui thong diep qua duong ham ESP
+       3. Phat lai goi cu   -> ke gian gui lai goi vua roi: server huy (anti-replay)
+       4. Gui goi bi sua    -> ke gian lat 1 bit ban ma: server huy (ICV sai)
+       Dong ket noi
+   - Thu sai PSK: doi o "Khoa PSK" tren Client khac Server, bam lai buoc 1
+     -> server bao AUTHENTICATION_FAILED.
+   - Chay lai: bam "Mo server va cho" tren Server truoc, roi moi bam buoc 1.
+
+3. CAC FILE
+   - IPSec.java       : thu vien mat ma (DH nhom 14, prf/prf+, AUTH, AES-GCM, ESP, cua so chong phat lai)
+   - FormClient.java  : ben khoi tao (Initiator)
+   - FormServer.java  : ben tra loi (Responder)
+   - *.form           : giao dien NetBeans (mo tab Design)
+
+4. GIOI HAN
+   IPSec that chay trong nhan he dieu hanh: IKE di qua UDP 500/4500, ESP la
+   giao thuc IP so 50. Java khong tao duoc goi IP tho, nen demo dung TCP socket
+   lam "duong truyen" va mo phong goi IP ben trong bang mot dong chu.
+   Cong thuc, thu tu cac buoc, dinh dang goi ESP va thuat toan
+   (DH 2048 bit, HMAC-SHA-256, AES-256-GCM) theo dung RFC 7296, 4303, 4106.
